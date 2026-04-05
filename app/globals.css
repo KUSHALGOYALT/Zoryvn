@@ -1,0 +1,113 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Clean Blue / White (Wealth Curator) ────────────────────────────────────── */
+:root {
+  --bg:        #F5F6FA;
+  --bg2:       #ECEEF5;
+  --surface:   #FFFFFF;
+  --surface2:  #F8F9FC;
+  --border:    rgba(19, 102, 217, 0.10);
+  --border2:   rgba(19, 102, 217, 0.05);
+  --accent:    #1366D9;
+  --accent2:   #0D4EA6;
+  --green:     #1B8C5A;
+  --red:       #E53535;
+  --violet:    #6E5DC6;
+  --text:      #111827;
+  --text2:     #4B5563;
+  --muted:     #9CA3AF;
+  --shadow:    rgba(0,0,0,0.04);
+  --card-glow: rgba(19,102,217,0.03);
+}
+
+/* ── Dark mode ───────────────────────────────────────────────────────────────── */
+.dark {
+  --bg:        #0B0F1A;
+  --bg2:       #111827;
+  --surface:   #1F2937;
+  --surface2:  #1A2332;
+  --border:    rgba(59,130,246,0.12);
+  --border2:   rgba(59,130,246,0.06);
+  --accent:    #3B82F6;
+  --accent2:   #60A5FA;
+  --green:     #34D399;
+  --red:       #F87171;
+  --violet:    #A78BFA;
+  --text:      #F9FAFB;
+  --text2:     #D1D5DB;
+  --muted:     #6B7280;
+  --shadow:    rgba(0,0,0,0.3);
+  --card-glow: rgba(59,130,246,0.04);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  height: 100%;
+  transition: background 0.3s ease, color 0.3s ease;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(19,102,217,0.15); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(19,102,217,0.25); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.85); }
+}
+@keyframes shimmer {
+  to { background-position: 200% center; }
+}
+
+.shimmer-blue {
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent2) 50%, var(--accent) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s linear infinite;
+}
+
+select option { background: var(--surface); color: var(--text); }
+input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.4) sepia(0.2); cursor: pointer; }
+
+/* ── Smart UI Micro-Animations ─────────────────────────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 15px rgba(19, 102, 217, 0.2); }
+  50%      { box-shadow: 0 0 30px rgba(19, 102, 217, 0.5); }
+}
+
+.animate-glow {
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+
+.smart-hover-glow {
+  transition: all 0.3s ease;
+}
+.smart-hover-glow:hover {
+  box-shadow: 0 8px 30px rgba(19, 102, 217, 0.12);
+  transform: translateY(-2px);
+  border-color: rgba(19, 102, 217, 0.3);
+}
