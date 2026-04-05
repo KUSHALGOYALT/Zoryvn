@@ -248,7 +248,7 @@ export function Sidebar() {
             <h2 className="text-xl font-bold mb-2" style={{ color: "var(--text)" }}>{activeModal}</h2>
             <p className="text-sm leading-relaxed mb-6" style={{ color: "var(--muted)" }}>
               {activeModal === "Settings" 
-                ? "Configure your Zorvyn preferences, connect bank accounts, manage API keys, and set up your notification rules." 
+                ? "Configure your Zorvyn preferences, manage linked bank accounts, configure API keys, and update notification rules." 
                 : "Need help? Browse our documentation, read our API guides, or contact Zorvyn enterprise support."}
             </p>
             <div className="flex justify-end gap-3">
